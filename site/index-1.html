@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, input, select, textarea, button {
+        font-family: 'Montserrat', sans-serif !important;
+    }
+    .custom-section { padding: 60px 20px; text-align: center; }
+    .section-title { font-size: 28px; font-weight: 600; text-transform: uppercase; margin-bottom: 40px; letter-spacing: 2px; }
+    
+    /* Album Ảnh Grid */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); grid-auto-rows: 250px; gap: 15px; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .gallery-item { border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .item-large { grid-column: span 2; grid-row: span 2; }
+    .item-tall { grid-row: span 2; }
+    .item-wide { grid-column: span 2; }
+    
+    /* Nút bấm chung */
+    .btn-action { display: inline-block; padding: 15px 30px; background: #4a5d4e; color: #fff; text-decoration: none; font-weight: 600; border-radius: 30px; letter-spacing: 1px; transition: background 0.3s ease, transform 0.2s ease; margin-top: 40px; }
+    .btn-action:hover { background: #364539; color: #fff; transform: translateY(-2px); }
+    
+    @media (max-width: 768px) { 
+        .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 10px; }
+        .item-large, .item-wide { grid-column: span 2; }
+        .item-tall { grid-row: span 2; }
+    }
+  </style>
+  <title>Album Ảnh - Uyên & Vương</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/jquery-1.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</head>
+<body id="page1">
+<div class="main-glow">
+  <div class="main-1"> 
+    
+    <!--==============================header=================================-->
+    <header>
+      <div class="row-logo">
+        <h1><a href="index.html"></a></h1>
+      </div>
+      <div class="main">
+        <nav>
+          <ul class="sf-menu">
+            <!-- Sửa link để khi bấm vào sẽ quay lại trang chính index.html -->
+            <li><a href="index.html#home">LỜI MỜI</a></li>
+            <li><a href="index.html#about">DUYÊN GẶP GỠ</a></li>
+            <li><a href="index.html#folio">LỊCH TRÌNH</a></li>
+            <li class="current first"><a href="index-1.html">ALBUM ẢNH</a></li>
+            <li><a href="index.html#blog">BẢN ĐỒ</a></li>
+            <li class="last"><a href="index.html#contacts">XÁC NHẬN THAM DỰ</a></li>
+          </ul>
+        </nav>
+        <div class="clear"></div>
+      </div>
+    </header>
+    
+    <!--==============================ALBUM FULL=============================-->
+    <section id="gallery-full" class="custom-section">
+      <div class="container">
+          <h2 class="section-title">TRỌN BỘ KHOẢNH KHẮC</h2>
+          <p style="margin-bottom: 40px;">Những khung hình chill nhất của tụi mình</p>
+          
+          <div class="gallery-grid">
+              <!-- Bạn cứ copy paste thêm các cục div class="gallery-item" này để thêm bao nhiêu ảnh tùy thích nha -->
+              
+              <div class="gallery-item item-large"><img src="images/wedding8.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item"><img src="images/wedding9.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item item-tall"><img src="images/wedding10.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item"><img src="images/wedding11.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item item-wide"><img src="images/wedding12.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item"><img src="images/wedding13.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item"><img src="images/wedding14.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item item-tall"><img src="images/wedding15.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item"><img src="images/wedding16.jpg" alt="Ảnh cưới"></div>
+              <div class="gallery-item item-wide"><img src="images/wedding17.jpg" alt="Ảnh cưới"></div>
+          </div>
+          
+          <!-- NÚT QUAY LẠI TRANG CHỦ -->
+          <div>
+              <a href="index.html" class="btn-action">
+                  ⬅ QUAY LẠI TRANG CHÍNH
+              </a>
+          </div>
+
+      </div>
+    </section>
+    
+    <!--==============================footer================================-->
+    <footer>
+      <div class="main">
+        <div class="privacy" style="text-align: center; padding: 20px;">
+            Vương &amp; Uyên © 2026 | Làm bằng tất cả yêu thương
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div class="spacing-bottom"></div>
+</div>
+</body>
+</html>

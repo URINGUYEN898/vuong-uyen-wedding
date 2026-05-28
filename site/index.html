@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body, h1, h2, h3, h4, h5, h6, p, a, span, div, li, input, select, textarea, button {
+        font-family: 'Montserrat', sans-serif !important;
+    }
+    /* --- CSS Tùy chỉnh cho các khu vực --- */
+    .custom-section { padding: 60px 20px; text-align: center; }
+    .section-title { font-size: 28px; font-weight: 600; text-transform: uppercase; margin-bottom: 40px; letter-spacing: 2px; }
+    
+    /* Hero Banner Lời Mời */
+    .hero-section { height: 80vh; background-image: url('images/wedding-banner.jpg'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; }
+    .hero-overlay { background: rgba(0, 0, 0, 0.4); padding: 40px; border-radius: 12px; color: #fff; text-align: center; }
+    .hero-overlay h2 { font-size: 42px; font-weight: 700; margin-bottom: 10px; letter-spacing: 3px; color: #fff; }
+    .hero-overlay p { font-size: 20px; letter-spacing: 2px; }
+
+    /* Timeline & Lịch Trình */
+    .timeline-container { max-width: 600px; margin: 0 auto; text-align: left; border-left: 2px solid #ccc; padding-left: 20px; }
+    .timeline-item { margin-bottom: 30px; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -26px; top: 5px; width: 10px; height: 10px; background: #666; border-radius: 50%; }
+    .timeline-date { font-weight: 600; color: #555; margin-bottom: 5px; }
+    .timeline-title { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+    .schedule-day { margin-bottom: 40px; }
+    .day-title { font-size: 20px; font-weight: 600; margin-bottom: 15px; color: #333; }
+    .event-list { list-style: none; padding: 0; margin: 0 auto; max-width: 400px; text-align: left; }
+    .event-list li { padding: 10px 0; border-bottom: 1px dashed #ddd; }
+    
+    /* Album Ảnh Grid */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); grid-auto-rows: 200px; gap: 15px; max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    .gallery-item { border-radius: 10px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .item-large { grid-column: span 2; grid-row: span 2; }
+    .item-tall { grid-row: span 2; }
+    .item-wide { grid-column: span 2; }
+    
+    /* Bản Đồ & Form */
+    .map-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; max-width: 1000px; margin: 0 auto; }
+    .map-item { width: 100%; max-width: 45%; text-align: left; margin-bottom: 20px; }
+    .map-item h3 { font-size: 16px; margin-bottom: 5px; }
+    .map-item p { font-size: 13px; margin-bottom: 10px; color: #666; }
+    .rsvp-form-container { max-width: 500px; margin: 0 auto; text-align: left; }
+    .rsvp-form-container input, .rsvp-form-container select, .rsvp-form-container textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .btn-submit { width: 100%; padding: 15px; background: #333; color: #fff; border: none; font-weight: 600; cursor: pointer; letter-spacing: 1px; transition: 0.3s; }
+    .btn-submit:hover { background: #555; }
+    .mt-5 { margin-top: 50px; }
+    
+    /* Nút bấm chung */
+    .btn-action { display: inline-block; padding: 15px 30px; background: #4a5d4e; color: #fff; text-decoration: none; font-weight: 600; border-radius: 30px; letter-spacing: 1px; transition: background 0.3s ease, transform 0.2s ease; margin-top: 25px; }
+    .btn-action:hover { background: #364539; color: #fff; transform: translateY(-2px); }
+    
+    /* Responsive cho điện thoại */
+    @media (max-width: 768px) { 
+        .map-item { max-width: 100%; } 
+        .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 10px; }
+        .item-large, .item-wide { grid-column: span 2; }
+        .item-tall { grid-row: span 2; }
+    }
+  </style>
+  <title>Thiệp Cưới - Uyên & Vương</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/jquery-1.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+</head>
+<body id="page1">
+<div class="main-glow">
+  <div class="main-1"> 
+    <!--==============================header=================================-->
+    <header>
+      <div class="row-logo">
+        <h1><a href="index.html"></a></h1>
+      </div>
+      <div class="main">
+        <nav>
+          <ul class="sf-menu">
+            <li class="current first"><a href="#home">LỜI MỜI</a></li>
+            <li><a href="#about">DUYÊN GẶP GỠ</a></li>
+            <li><a href="#folio">LỊCH TRÌNH</a></li>
+            <li><a href="#gallery">ALBUM ẢNH</a></li>
+            <li><a href="#blog">BẢN ĐỒ</a></li>
+            <li class="last"><a href="#contacts">XÁC NHẬN THAM DỰ</a></li>
+          </ul>
+        </nav>
+        <div class="clear"></div>
+      </div>
+    </header>
+    
+    <!--==============================NỘI DUNG CHÍNH=============================-->
+    
+    <!-- LỜI MỜI (Ảnh Bìa Chính) -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <h2>VƯƠNG & UYÊN</h2>
+            <p>07 & 08 . 11 . 2026</p>
+        </div>
+    </section>
+
+    <!-- 1. DUYÊN GẶP GỠ -->
+    <section id="about" class="custom-section">
+      <div class="container">
+          <h2 class="section-title">DUYÊN GẶP GỠ</h2>
+          <div class="timeline-container">
+              <div class="timeline-item">
+                  <h3 class="timeline-date">24.04.2025</h3>
+                  <h4 class="timeline-title">Gặp gỡ</h4>
+                  <p>Khoảnh khắc chạm mặt tại event, nơi những câu chuyện tán gẫu bắt đầu.</p>
+              </div>
+              <div class="timeline-item">
+                  <h3 class="timeline-date">08.06.2025</h3>
+                  <h4 class="timeline-title">Tỏ tình</h4>
+                  <p>Lời yêu được ngỏ, chính thức bắt đầu hành trình của hai đứa.</p>
+              </div>
+              <div class="timeline-item">
+                  <h3 class="timeline-date"></h3>
+                  <h4 class="timeline-title">Bên nhau</h4>
+                  <p>Những tháng ngày bình yên đồng hành, cùng nhau chăm chút cho tình yêu xanh tốt.</p>
+              </div>
+              <div class="timeline-item">
+                  <h3 class="timeline-date">08.12.2025</h3>
+                  <h4 class="timeline-title">Cầu hôn</h4>
+                  <p>Một dấu mốc trọn vẹn, chiếc nhẫn trao tay thay cho lời cam kết dài lâu.</p>
+              </div>
+              <div class="timeline-item">
+                  <h3 class="timeline-date">08.11.2026</h3>
+                  <h4 class="timeline-title">Tiến tới</h4>
+                  <p>Cùng nhau dọn lá, ươm mầm cho một tổ ấm mới, chính thức về chung một nhà.</p>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- 2. LỊCH TRÌNH -->
+    <section id="folio" class="custom-section" style="background-color: #f9f9f9;">
+      <div class="container">
+          <h2 class="section-title">LỊCH TRÌNH SỰ KIỆN</h2>
+          
+          <div class="schedule-day">
+              <h3 class="day-title">Ngày 07.11.2026</h3>
+              <ul class="event-list">
+                  <li><strong>05:00</strong> | Lễ Nhà Thờ</li>
+                  <li><strong>09:00</strong> | Lễ Dạm Ngõ (Tại tư gia Cô dâu & Chú rể)</li>
+                  <li><strong>11:30</strong> | Tiệc Thân Mật (Nhà hàng)</li>
+              </ul>
+          </div>
+
+          <div class="schedule-day">
+              <h3 class="day-title">Ngày 08.11.2026</h3>
+              <ul class="event-list">
+                  <li><strong>09:00</strong> | Lễ Rước Dâu (Tại tư gia hai họ)</li>
+                  <li><strong>11:30</strong> | Tiệc Chung Vui (Nhà hàng)</li>
+              </ul>
+          </div>
+      </div>
+    </section>
+
+    <!-- 3. ALBUM ẢNH (Dạng Lưới Bất Đối Xứng) -->
+    <section id="gallery" class="custom-section">
+      <div class="container">
+          <h2 class="section-title">ALBUM ẢNH</h2>
+          <div class="gallery-grid">
+              <!-- Ảnh to (chiếm 2 cột, 2 dòng) -->
+              <div class="gallery-item item-large">
+                  <img src="images/wedding1.jpg" alt="Ảnh cưới 1">
+              </div>
+              <!-- Ảnh vuông bình thường -->
+              <div class="gallery-item">
+                  <img src="images/wedding2.jpg" alt="Ảnh cưới 2">
+              </div>
+              <!-- Ảnh cao (chiếm 2 dòng) -->
+              <div class="gallery-item item-tall">
+                  <img src="images/wedding3.jpg" alt="Ảnh cưới 3">
+              </div>
+              <!-- Ảnh vuông bình thường -->
+              <div class="gallery-item">
+                  <img src="images/wedding4.jpg" alt="Ảnh cưới 4">
+              </div>
+              <!-- Ảnh rộng (chiếm 2 cột) -->
+              <div class="gallery-item item-wide">
+                  <img src="images/wedding5.jpg" alt="Ảnh cưới 5">
+              </div>
+              <!-- Thêm ảnh vuông bình thường cho đầy lưới -->
+              <div class="gallery-item">
+                  <img src="images/wedding6.jpg" alt="Ảnh cưới 6">
+              </div>
+              <div class="gallery-item">
+                  <img src="images/wedding7.jpg" alt="Ảnh cưới 7">
+              </div>
+          </div>
+          
+          <div style="margin-top: 20px;">
+              <a href="index-1.html" class="btn-action">
+                  ✨ XEM THÊM ALBUM ẢNH ✨
+              </a>
+          </div>
+
+      </div>
+    </section>
+
+    <!-- 4. BẢN ĐỒ -->
+    <section id="blog" class="custom-section" style="background-color: #f9f9f9;">
+      <div class="container">
+          <h2 class="section-title">BẢN ĐỒ DẪN ĐƯỜNG</h2>
+          <div class="map-grid">
+              <div class="map-item">
+                  <h3>Lễ Nhà Thờ (07.11)</h3>
+                  <p>117 Đường Thánh Mẫu, Lang Biang - Đà Lạt</p>
+                  <iframe src="https://maps.google.com/maps?q=117+Đường+Thánh+Mẫu,+Lang+Biang+-+Đà+Lạt,+Lâm+Đồng&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+              <div class="map-item">
+                  <h3>Tư Gia 1</h3>
+                  <p>65/61 Huyền Trân Công Chúa, P. Xuân Hương - Đà Lạt</p>
+                  <iframe src="https://maps.google.com/maps?q=65/61+Huyền+Trân+Công+Chúa,+Phường+Xuân+Hương,+Đà+Lạt,+Lâm+Đồng&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+              <div class="map-item">
+                  <h3>Tư Gia 2</h3>
+                  <p>110 Công Chúa Ngọc Hân, Lang Biang - Đà Lạt</p>
+                  <iframe src="https://maps.google.com/maps?q=110+Công+Chúa+Ngọc+Hân,+Lang+Biang+-+Đà+Lạt,+Lâm+Đồng&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+              <div class="map-item">
+                  <h3>Tiệc Thân Mật (07.11)</h3>
+                  <p>19 Nguyễn Du, Lâm Viên - Đà Lạt</p>
+                  <iframe src="https://maps.google.com/maps?q=19+Nguyễn+Du,+Lâm+Viên+-+Đà+Lạt,+Lâm+Đồng&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+              <div class="map-item">
+                  <h3>Tiệc Chung Vui (08.11)</h3>
+                  <p>25/10 Phan Chu Trinh, Lâm Viên - Đà Lạt</p>
+                  <iframe src="https://maps.google.com/maps?q=25/10+Phan+Chu+Trinh,+Lâm+Viên+-+Đà+Lạt,+Lâm+Đồng&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- 5. XÁC NHẬN THAM DỰ -->
+    <section id="contacts" class="custom-section">
+      <div class="container">
+          <h2 class="section-title">XÁC NHẬN THAM DỰ</h2>
+          <p style="margin-bottom: 30px;">Sự hiện diện của bạn là món quà tuyệt vời nhất dành cho Uyên và Vương.</p>
+          
+          <div class="rsvp-form-container">
+              <form action="https://formspree.io/f/xbdbwrqn" method="POST">
+                  <input type="text" name="Tên" placeholder="Tên của bạn..." required>
+                  <select name="Tham_dự" required>
+                      <option value="">Bạn sẽ tham dự tiệc ngày nào?</option>
+                      <option value="Ngày 7.11">Tiệc Thân Mật (Ngày 07.11)</option>
+                      <option value="Ngày 8.11">Tiệc Chung Vui (Ngày 08.11)</option>
+                      <option value="Cả 2 ngày">Tham dự cả 2 ngày</option>
+                      <option value="Không thể tham dự">Rất tiếc, mình không thể tham dự</option>
+                  </select>
+                  <input type="number" name="Người_đi_cùng" placeholder="Số người đi cùng (nếu có)">
+                  <textarea name="Lời_chúc" placeholder="Gửi lời chúc đến tụi mình nhé..." rows="3"></textarea>
+                  <button type="submit" class="btn-submit">GỬI XÁC NHẬN</button>
+              </form>
+          </div>
+          
+          <div class="wishing-well-container">
+              <h2 class="section-title mt-5">HỘP QUÀ CƯỚI</h2>
+              <p style="margin-bottom: 20px;">Dành cho những người bạn ở xa muốn chung vui vào Quỹ nhỏ của tụi mình.</p>
+              <div class="qr-codes">
+                  <img src="images/qr-momo.jpg" alt="Mã QR Quỹ MoMo" width="300" style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+              </div>
+          </div>
+
+          <div class="eventpics-container">
+              <h2 class="section-title mt-5">TRẠM THU SÓNG KHOẢNH KHẮC</h2>
+              <p style="max-width: 600px; margin: 0 auto; line-height: 1.6; margin-bottom: 15px;">Đừng quên bấm vào biểu tượng bên dưới để cùng nhau lưu giữ và chia sẻ những khung hình thật chill trong ngày vui của tụi mình nha!</p>
+              <a href="https://app.eventpics.net/LgjwdXcbw7e0" target="_blank" class="btn-action">
+                  📸 GỬI ẢNH TẠI ĐÂY
+              </a>
+          </div>
+      </div>
+    </section>
+    
+    <!--==============================footer================================-->
+    <footer>
+      <div class="main">
+        <div class="privacy" style="text-align: center; padding: 20px;">
+            Vương &amp; Uyên © 2026 | Làm bằng tất cả yêu thương
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div class="spacing-bottom"></div>
+</div>
+</body>
+</html>
